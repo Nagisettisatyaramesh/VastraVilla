@@ -463,8 +463,8 @@ em { font-style: italic; font-family: var(--serif); }
 .socials { display: flex; gap: 10px; margin-top: 24px; }
 .socials a { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line-light); border-radius: 50%; font-size: 10px; letter-spacing: .1em; padding: 0; }
 .socials a:hover { border-color: var(--gold); color: var(--gold); }
-.ft-big { font-family: var(--serif); font-size: clamp(60px, 14.6vw, 260px); line-height: .78; letter-spacing: .06em; text-transform: uppercase; color: rgba(195, 161, 107, .14); text-align: center; white-space: nowrap; user-select: none; margin-bottom: -.06em; }
-.ft-bot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 26px 0 30px; border-top: 1px solid var(--line-light); font-size: 12px; letter-spacing: .06em; }
+.ft-big { font-family: var(--serif); font-size: clamp(40px, 10.6vw, 220px); line-height: .78; letter-spacing: .04em; text-transform: uppercase; color: rgba(195, 161, 107, .14); text-align: center; white-space: nowrap; user-select: none; margin-bottom: -.06em; }
+.ft-bot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 26px 0 30px; font-size: 12px; letter-spacing: .06em; }
 .whatsapp { position: fixed; right: 22px; bottom: 22px; z-index: 80; width: 54px; height: 54px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 12px 30px -10px rgba(37, 211, 102, .7); transition: transform .4s var(--ease); }
 .whatsapp:hover { transform: scale(1.08); }
 .whatsapp svg { width: 28px; height: 28px; }
@@ -796,3 +796,34 @@ em { font-style: italic; font-family: var(--serif); }
   .cat-strip::-webkit-scrollbar { display: none; }
   .search-res { grid-template-columns: 1fr 1fr; gap: 22px 12px; }
 }
+
+/* ---------- social icons ---------- */
+.socials a svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.socials a svg .fill { fill: currentColor; stroke: none; }
+
+/* ---------- signature collection: image stage ---------- */
+.sig-stage { position: relative; z-index: 0; overflow: hidden; background: #22090f; }
+.sig-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: linear-gradient(180deg, rgba(44, 15, 25, .78) 0%, rgba(44, 15, 25, 0) 34%, rgba(44, 15, 25, 0) 70%, rgba(44, 15, 25, .7) 100%), linear-gradient(90deg, transparent 75%, var(--wine-deep)); }
+.sig-stage .st { position: absolute; inset: 0; margin: 0; clip-path: inset(0 0 0 100%); transition: clip-path 1.5s var(--ease-io); }
+.sig-stage .st.on { clip-path: inset(0); z-index: 2; }
+.sig-stage .st.was { clip-path: inset(0); z-index: 1; }
+.sig-stage .st img { width: 100%; height: 100%; transform: scale(calc(1.14 - var(--sp, 0) * .08)); transition: transform 2.4s var(--ease); }
+.sig-stage .st.on img { transform: scale(calc(1.06 - var(--sp, 0) * .06)); }
+.sig-stage figcaption { position: absolute; left: var(--gutter); bottom: 44px; z-index: 4; display: flex; align-items: baseline; gap: 18px; opacity: 0; transform: translateY(16px); transition: opacity .9s var(--ease) .5s, transform .9s var(--ease) .5s; }
+.sig-stage .st.on figcaption { opacity: 1; transform: none; }
+.st-no { font-family: var(--serif); font-style: italic; font-size: clamp(56px, 6vw, 96px); line-height: 1; color: var(--gold-light); }
+.st-name { font-size: 10.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--ivory); }
+.st-frame { position: absolute; inset: 26px; z-index: 5; border: 1px solid rgba(195, 161, 107, .4); pointer-events: none; }
+.sig-imgs .s img.crop { transform: scale(2.1); transition: transform 2.2s var(--ease); }
+.sig-imgs .s.on img.crop { transform: scale(1.8); }
+.sig-cap { position: absolute; left: 0; bottom: -24px; font-size: 9.5px; letter-spacing: .3em; text-transform: uppercase; color: rgba(248, 243, 234, .55); }
+@media (max-width: 980px) {
+  .sig-stage { height: 62vh; }
+  .st-frame { inset: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sig-stage .st { transition: none; }
+  .sig-stage .st img, .sig-stage .st.on img { transform: none; transition: none; }
+}
+.sig-title .h2 em { color: var(--gold-light); }
