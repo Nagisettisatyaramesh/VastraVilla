@@ -68,33 +68,40 @@ document.addEventListener("DOMContentLoaded", () => {
   $$("#occList li").forEach((li) => li.addEventListener("mouseenter", () => { clearInterval(occTimer); setOcc(Number(li.dataset.i)); }));
   if (!matchMedia("(hover: hover)").matches) occTimer = setInterval(() => setOcc((occ + 1) % O.length), 3800);
 
-  /* ---- F. signature collection: 3D installation + chapters ---- */
+  /* ---- F. signature collection: full-height campaign images that wipe between chapters ---- */
   const sig = [P[0], P[3], P[1]];
   const ch = [
     ["I · The Silk", "Mulberry silk, <em>twice twisted</em>", "Three-ply silk yarn gives a Kanchipuram its weight and lustre — a saree that holds its shape for decades."],
     ["II · The Zari", "Gold you can <em>feel</em>", "Our heirloom pieces use pure zari: fine silver thread, electroplated in gold and wound around silk by hand."],
     ["III · The Drape", "Made to be <em>handed down</em>", "Contrast korvai borders, temple motifs and a pallu that tells the story of the weaver's village."]
   ];
-  $("#sigImgs").innerHTML = sig.map((p, i) => `<div class="s ${i ? "" : "on"}"><img src="${VV.photo(p, 700)}" alt="${p.name}" loading="lazy"></div>`).join("");
+  $("#sigStage").innerHTML = sig.map((p, i) => `<figure class="st ${i ? "" : "on"}"><img src="${VV.photo(p, 1400)}" alt="${p.name}" loading="lazy" style="object-position:${p.focus.split(" ")[0]} 18%"><figcaption><span class="st-no">0${i + 1}</span><span class="st-name">${p.name}</span></figcaption></figure>`).join("") + '<i class="st-frame" aria-hidden="true"></i>';
+  // side image: a close-up of the same saree's zari, so the two images tell one story
+  $("#sigImgs").innerHTML = sig.map((p, i) => `<div class="s ${i ? "" : "on"}"><img class="crop" src="${VV.photo(p, 900)}" alt="${p.name} zari detail" loading="lazy" style="object-position:${p.focus};transform-origin:${p.focus}"></div>`).join("") + '<span class="sig-cap">Zari detail</span>';
   $("#sigCh").innerHTML = ch.map((c, i) => `<div class="sig-ch ${i ? "" : "on"}"><span class="no">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p><a class="link" href="product.html?id=${sig[i].id}" style="color:var(--gold-light)">Discover ${sig[i].name} ${I.arrow}</a></div>`).join("");
-  let inst = null, chIdx = 0;
-  whenVV3D(async (v) => { inst = await v.initInstallation($("#sigGl"), sig); });
+  let chIdx = 0;
+  const swap = (sel, i) => {
+    const els = $$(sel);
+    els.forEach((s) => s.classList.remove("was"));
+    els[chIdx].classList.add("was"); els[chIdx].classList.remove("on"); els[i].classList.add("on");
+  };
+  const setChapter = (i) => {
+    if (i === chIdx) return;
+    swap("#sigStage .st", i); swap("#sigImgs .s", i);
+    $$("#sigCh .sig-ch").forEach((c, k) => c.classList.toggle("on", k === i));
+    chIdx = i;
+  };
   const track = $("#sigTrack");
   onScroll(() => {
+    if (innerWidth <= 980) return;
     const r = track.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-    inst && inst.setProgress(p);
-    if (innerWidth <= 980) return;
-    const i = Math.min(2, Math.floor(p * 3));
+    $("#sigStage").style.setProperty("--sp", p.toFixed(3)); // drives a slow push-in across the section
     $$("#sigProg i").forEach((b, k) => b.style.setProperty("--p", Math.min(1, Math.max(0, p * 3 - k))));
-    if (i !== chIdx) {
-      const imgs = $$("#sigImgs .s");
-      imgs.forEach((s) => s.classList.remove("was"));
-      imgs[chIdx].classList.add("was"); imgs[chIdx].classList.remove("on"); imgs[i].classList.add("on");
-      $$("#sigCh .sig-ch").forEach((c, k) => c.classList.toggle("on", k === i));
-      chIdx = i;
-    }
+    setChapter(Math.min(2, Math.floor(p * 3)));
   });
+  // phones: no pinned scroll, so the stage changes on its own
+  if (innerWidth <= 980 && !matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (!document.hidden) setChapter((chIdx + 1) % 3); }, 4500);
 
   /* ---- G. best sellers rail ---- */
   const rail = $("#rail");
