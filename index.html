@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vastra Villa — Handpicked Silk & Handloom Sarees</title>
+  <meta name="description" content="Vastra Villa — Kanchipuram, Banarasi, Paithani, Pochampally and handloom sarees, handpicked from India's weaving clusters and delivered across India.">
+  <meta name="theme-color" content="#2C0F19">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body class="has-hero">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- A. CINEMATIC HERO -->
+    <section class="hero" data-dark id="hero">
+      <div class="hero-gl" id="heroGl" aria-hidden="true"></div>
+      <figure class="hero-frame" id="heroFrame" style="margin:0">
+        <div class="ring r2"></div><div class="ring"></div>
+        <div class="arch"><img id="heroImg" alt="Model wearing a purple and gold Kanchipuram silk saree" fetchpriority="high"></div>
+        <figcaption class="tag">Look 01 · Kanchipuram silk</figcaption>
+      </figure>
+      <div class="hero-copy" id="heroCopy">
+        <span class="eyebrow fade" style="--d:.5s">The Heritage Collection · 2027</span>
+        <h1 class="lines" style="--d:.55s">An Elegance<br>Woven Through<br><em>Generations.</em></h1>
+        <p class="fade" style="--d:1.1s">Discover sarees that celebrate the beauty of tradition and the art of timeless dressing.</p>
+        <div class="hero-ctas fade" style="--d:1.25s">
+          <a href="shop.html" class="btn btn-gold">Explore the Collection</a>
+          <a href="#story" class="btn btn-line">Discover Our Story</a>
+        </div>
+      </div>
+      <div class="hero-foot"><span class="scroll-cue"><i></i>Scroll to discover</span><span>Kanchipuram · Varanasi · Paithan · Pochampally</span></div>
+    </section>
+
+    <!-- Intro statement -->
+    <section class="sec intro" id="intro">
+      <div class="wrap-narrow">
+        <span class="eyebrow c rv">The House of Vastra Villa</span>
+        <p class="big" id="introText">From the temple towns of the south to the ghats of Varanasi, we travel to the looms ourselves — choosing each saree by hand for its silk, its zari and its soul, so that what reaches you is <em>worthy of being handed down.</em></p>
+      </div>
+    </section>
+
+    <!-- B. SHOP BY CATEGORY -->
+    <section class="sec" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><span class="eyebrow rv">Shop by Category</span><h2 class="h2 lines">Eight weaves,<br><em>one villa</em></h2></div>
+          <p class="lede rv" style="--d:.15s">Each weave carries the signature of its land. Explore the traditions we source directly from master weavers.</p>
+        </div>
+        <div class="cats" id="cats"></div>
+      </div>
+    </section>
+
+    <!-- C. NEW ARRIVALS -->
+    <section class="sec" style="background:var(--paper)">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><span class="eyebrow rv">New Arrivals</span><h2 class="h2 lines">Fresh from<br><em>the loom</em></h2></div>
+          <a class="link rv" href="shop.html?tag=new&sort=new">View all new arrivals <svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="grid" id="newGrid"></div>
+      </div>
+    </section>
+
+    <!-- D. HERITAGE STORYTELLING -->
+    <section class="heritage" data-dark id="story">
+      <div class="her-stage" id="herStage">
+        <div class="her-imgs" id="herImgs"></div>
+        <div class="her-sticky">
+          <div>
+            <span class="eyebrow c">Our Story</span>
+            <h2 class="h2" style="margin-top:22px">Every Thread<br>Holds <em>a Story.</em></h2>
+            <p>A single Kanchipuram saree can take three weavers up to twenty days. We honour that patience — by knowing the hands behind every piece we bring home.</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap her-notes">
+        <div class="n rv"><b>12</b><h4>Weaving clusters</h4><p>We source directly from Kanchipuram, Varanasi, Paithan, Pochampally, Bhagalpur and more — no middlemen between us and the loom.</p></div>
+        <div class="n rv" style="--d:.1s"><b>200+</b><h4>Artisan families</h4><p>Fair, on-time payments to the weavers we work with, season after season, so that their craft can continue.</p></div>
+        <div class="n rv" style="--d:.2s"><b>1</b><h4>Barcode per saree</h4><p>Every saree is tagged the day it arrives and traced to your doorstep — an authenticated piece, never a lookalike.</p></div>
+      </div>
+    </section>
+
+    <!-- E. SHOP BY OCCASION -->
+    <section class="sec">
+      <div class="wrap occ-wrap">
+        <div>
+          <span class="eyebrow rv">Shop by Occasion</span>
+          <h2 class="h2 lines" style="margin-top:18px">A drape for<br><em>every moment</em></h2>
+          <ul class="occ-list" id="occList"></ul>
+        </div>
+        <div class="occ-view rv" id="occView"></div>
+      </div>
+    </section>
+
+    <!-- F. SIGNATURE COLLECTION -->
+    <section class="sig" data-dark id="signature">
+      <div class="sig-track" id="sigTrack">
+        <div class="sig-pin">
+          <div class="sig-title"><span class="eyebrow">Signature Collection</span><h2 class="h2">The Kanchi <em>Heirloom</em></h2></div>
+          <div class="sig-gl" id="sigGl" aria-hidden="true"></div>
+          <div class="sig-side">
+            <div class="sig-imgs" id="sigImgs"></div>
+            <div class="sig-chapters" id="sigCh"></div>
+            <div class="sig-prog" id="sigProg"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. BEST SELLERS -->
+    <section class="sec" style="padding-bottom:clamp(60px,7vw,100px)">
+      <div class="wrap sec-head">
+        <div><span class="eyebrow rv">Best Sellers</span><h2 class="h2 lines">Most loved<br><em>this season</em></h2></div>
+        <div class="rail-ctl rv"><div class="bar"><i id="railBar"></i></div>
+          <button class="circ" id="railPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+          <button class="circ" id="railNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+      </div>
+      <div class="rail" id="rail"></div>
+    </section>
+
+    <!-- H. CRAFTSMANSHIP -->
+    <section class="sec craft">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><span class="eyebrow rv">Craftsmanship</span><h2 class="h2 lines">Techniques kept<br><em>alive by hand</em></h2></div>
+          <p class="lede rv">Five weaving traditions, each passed from parent to child for generations. Select a technique to meet the craft.</p>
+        </div>
+        <div class="craft-acc" id="craft"></div>
+      </div>
+    </section>
+
+    <!-- I. LOOKBOOK -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><span class="eyebrow rv">The Lookbook</span><h2 class="h2 lines">Styled by<br><em>our community</em></h2></div>
+          <a class="link rv" href="#">Follow @vastravilla <svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="look" id="look"></div>
+      </div>
+    </section>
+
+    <!-- Exhibitions + wholesale -->
+    <section id="exhibitions">
+      <div class="wrap exb-in">
+        <div class="rv"><span class="eyebrow">Meet us in person</span><h2 class="h2">The Villa <em>on tour</em></h2>
+          <p class="muted small" id="wholesale" style="margin-top:16px">Retailer or boutique owner? <a class="txt-btn" href="account.html?retailer=1">Apply for a trade account</a> for wholesale pricing and flexible payment terms.</p></div>
+        <div class="exb-list rv" style="--d:.1s" id="exList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/saree-art.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/home.js"></script>
+  <script type="module" src="assets/js/three-scene.js"></script>
+</body>
+</html>
